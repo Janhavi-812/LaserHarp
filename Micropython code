@@ -1,0 +1,54 @@
+from machine import Pin
+import time
+#SENSOR SETUP
+
+# Each LDR is connected to a D pin.
+# When laser hits the LDR  value  stays stable.
+# When the beam is blocked  value changes.
+# We are checking for value == 1 to trigger sound.
+
+
+lightSensor1=Pin(2,Pin.IN)
+lightSensor2=Pin(4,Pin.IN)
+lightSensor3=Pin(5,Pin.IN)
+lightSensor4=Pin(18,Pin.IN)
+lightSensor5=Pin(19,Pin.IN)
+
+headphones=Pin(25,Pin.OUT)
+baseDuration=0
+change=0
+
+
+
+while True:
+    
+    if lightSensor1.value() == 1:
+            headphones.on()
+            time.sleep_us(1000)
+            headphones.off()
+            time.sleep_us(1000)
+
+    if lightSensor2.value() == 1:
+            headphones.on()
+            time.sleep_us(800)
+            headphones.off()
+            time.sleep_us(800)
+
+    if lightSensor3.value() == 1:
+        
+            headphones.on()
+            time.sleep_us(600)
+            headphones.off()
+            time.sleep_us(600)
+
+    if lightSensor4.value() == 1:
+            headphones.on()
+            time.sleep_us(400)
+            headphones.off()
+            time.sleep_us(400)
+
+    if lightSensor5.value() == 1:
+            headphones.on()
+            time.sleep_us(300)
+            headphones.off()
+            time.sleep_us(1000)
